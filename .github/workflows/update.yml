@@ -1,0 +1,33 @@
+name: Weekly update
+
+on:
+  schedule:
+    - cron: "17 9 * * 6"      # Saturday, after the week's last US close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download and check the files
+        id: files
+        run: python update.py
+        continue-on-error: true
+      - name: Save what changed
+        run: |
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the files to $(tail -1 data/sp500-regimes.csv | cut -d, -f1)"
+          git push
+      - name: Report a file that was refused
+        if: steps.files.outcome == 'failure'
+        run: exit 1

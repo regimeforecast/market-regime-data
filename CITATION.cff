@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these files, please cite them as below."
+title: "US market regime and volatility data"
+type: dataset
+authors:
+  - name: "RegimeForecast"
+    website: "https://regimeforecast.com"
+url: "https://regimeforecast.com/data"
+repository-code: "https://github.com/regimeforecast/market-regime-data"
+license: CC-BY-4.0
