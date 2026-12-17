@@ -53,7 +53,7 @@ are repeated or out of order. A weekly job in this repository runs it.
 ## Terms and citation
 
 You may use, share and adapt these files for any purpose, paid work included, with credit to RegimeForecast:
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They come without a guarantee of accuracy or availability, and nothing here is
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `update.py` may be used without credit. They come without a guarantee of accuracy or availability, and nothing here is
 investment advice.
 
 > RegimeForecast (2026). US market regime and volatility data [data set]. https://github.com/regimeforecast/market-regime-data
